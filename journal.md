@@ -1,0 +1,13 @@
+# Resolution Week 4 - Hardware
+
+## 18.04.2026
+### Time spent: 1H
+I didnt have that much time for this one so i just did a simple blinky board. Since i knew i wanted to make a blinky board i started by inserting 2 symbols into KiCad: Ne555P and CD4017. One generates the speed it blinks at and the other uses the frequency to light up the leds 1 by 1. But that would be too easy right? So i added a switch and another resistor parralel to the R2 so the user can have 2 frequencies, I'd say its good. For power we have to use a usb A connector so i added that next. I then used an online ne555 calculator to get the resistor and cap values and i also had to calculate the paralel resistance that R2 and R3 will have so i know the frequencies for both. Next i added all of the leds(10) and a resistor connecting all cathodes to a ground through R4 so they dont burn up. Next i connected the Leds to the CD4017, D1 - Q0 and so on. Then i connected the output of the ne555 with the clk of CD4017. I then added the rest of the components needed to make the ne555 work so i added R1 and 2 polarised Caps. One to smooth out the output and C1 to set the clock together with the other resistors. I then connected all of the components needed for the ne555 like in the schematic in the calculator for astable mode. I then connected the USB A to the VCC and GND symbols and also added the unconnected symbols to SHIELD and D+/-. Then i assigned footprints. When i had the footprints assigned i moved on to create the PCB. I imported everything then i created a shape in the edge.cuts layer and fileted the corners to get a nice pcb shape.  
+
+<img src="./attachments/Shape.png">
+
+Once i had the shape i placed the usb port on the left edge of the pcb and placed the leds in 2 rows one on the top and other on the bottom edge. I then placed the other components in the middle and the resistor for the leds next to the USB port. I then aligned everything to the axis that was best suited for those components. Then i started connecting all of the ne555 parts. Then the CD4017 and then i connected the leds to the outputs of the cd... . Afterwards i connected the diodes to ground through R4 and finally i connected the USB a port to the VCC net. After i had everything but the GNDs connected i did a ground pour by doing a filled zone and selecting GND net. I had the PCB finished and looking good.  
+
+<img src="./attachments/PCBproto.png">
+
+Then i used the Fabrication toolkit plugin to generate production files and I was done.
